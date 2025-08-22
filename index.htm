@@ -3,46 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-    <link
-      rel="stylesheet"
-      rel="preconnect"
-      href="https://fonts.googleapis.com"
-    />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <title>Game Reviews</title>
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Cedarville+Cursive&display=swap"
       rel="stylesheet"
     />
-    <link
-      rel="stylesheet"
-      href="./css/bootstrap.min.css"
-    />
+
+    <!-- Bootstrap + FontAwesome + CSS -->
+    <link rel="stylesheet" href="./css/bootstrap.min.css" />
     <link rel="stylesheet" href="./css/all.min.css" />
     <link rel="stylesheet" href="./css/index.css" />
   </head>
 
-
-
   <body>
-    <!-- /////////////////////// start loding////////////////// -->
-
+    <!-- /////////////////////// Loading //////////////////// -->
     <div class="loding-page d-none">
       <span class="loader"></span>
-        </div>
+    </div>
 
-    <!-- /////////////////////// end loding////////////////// -->
-
-
-    <!-- /////////////////////// start baccground////////////////// -->
-
-
+    <!-- /////////////////////// Background //////////////////// -->
     <div class="smallBackground"></div>
-        <!-- /////////////////////// end baccground////////////////// -->
-    <!-- /////////////////////// start navlbar////////////////// -->
 
+    <!-- /////////////////////// Navbar //////////////////// -->
     <div class="navbar1 d-flex justify-content-center">
       <nav
         class="navbar navbar-expand-lg container border rounded-pill d-flex justify-content-center"
@@ -53,134 +39,62 @@
           >
             <img
               class="logo"
-              src="../assiment-week-12-(js3)/images/logo-sm.png"
-              alt=""
+              src="./images/logo-sm.png"
+              alt="logo"
             />
-            <h2 class="navbar-brand" href="#">Game Reviews</h2>
+            <h2 class="navbar-brand">Game Reviews</h2>
           </div>
           <div class="navbar-nav">
             <a class="nav-link mmorpg" id="mmorpg" aria-current="page" href="#">MMORPG </a>
-            <a class="nav-link" id="shooter"  href="#">shooter </a>
-            <a class="nav-link" id="sailing" href="#">sailing</a>
-            <a class="nav-link" id="permadeath" href="#">PERMADEATH</a>
-            <a class="nav-link" id="superhero" href="#">SUPERHERO</a>
-            <a class="nav-link" id="pixel" href="#">PIXEL</a>
+            <a class="nav-link" id="shooter" href="#">Shooter</a>
+            <a class="nav-link" id="sailing" href="#">Sailing</a>
+            <a class="nav-link" id="permadeath" href="#">Permadeath</a>
+            <a class="nav-link" id="superhero" href="#">Superhero</a>
+            <a class="nav-link" id="pixel" href="#">Pixel</a>
           </div>
         </div>
       </nav>
     </div>
-    <!-- /////////////////////// end navlbar////////////////// -->
 
-
-    <!-- /////////////////////// start home////////////////// -->
-
-
+    <!-- /////////////////////// Home //////////////////// -->
     <section id="home">
       <div class="container-fluid mmorbg-screen w-90">
         <div class="dispaly-cards p-5">
-          <div id="cards"
-            class="cards   d-flex justify-content-center align-items-center "
+          <div
+            id="cards"
+            class="cards d-flex justify-content-center align-items-center"
           >
-       <!--    <div class="col-md-3 p-3">
-          <div >
-            <div class="card text-light p-4">
-              <div class="img">
-                <img
-                  class="w-100"
-                  src="../assiment-week-12-(js3)/images/thumbnail.jpg"
-                  alt=""
-                />
-                <div class="layer"></div>
-              </div>
-              <br />
-              <div class="d-flex justify-content-between align-items-center">
-                <h5>Tarisland</h5>
-                <div class="sale-btn ps-2 pe-2 rounded-end-1 rounded-start-1">
-                  free
-                </div>
-              </div>
-              <p class="text-center">
-                A,cross-platform,MMORPG,developed,by,Level,Infinite,and
-              </p>
-              <div
-                class="card-footer p-2 d-flex justify-content-between align-items-center"
-              >
-                <div class="left-footer rounded-end-1 rounded-start-1">
-                  <p class="text-light">MMORPG</p>
-                </div>
-                <div
-                  class="right-footer ps-1 pe-1 rounded-end-1 rounded-start-1"
-                >
-                  <p class="text-light">PC (Windows)</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div> -->
-     
-         
+            <!-- Cards from API will appear here -->
           </div>
         </div>
       </div>
     </section>
 
-
-
-    <!-- /////////////////////// end home////////////////// -->
-
-
-
-
-
-
-    <!-- /////////////////////// start details////////////////// -->
-
+    <!-- /////////////////////// Details //////////////////// -->
     <section id="details" class="d-none details">
       <div class="container-flued play-details">
         <div class="container-fluid w-75">
-          <div class="header-details d-flex justify-content-between align-items-center p-2">
+          <div
+            class="header-details d-flex justify-content-between align-items-center p-2"
+          >
             <h2 class="text-light">Details Game</h2>
-            <span><i  id="btn-close" class="  fa-solid fa-circle-xmark text-light"></i></span>
+            <span>
+              <i id="btn-close" class="fa-solid fa-circle-xmark text-light"></i>
+            </span>
           </div>
-          <div id="detailsPartition" class="partition  d-flex justify-content-center align-items-start text-light gap-4">
-          <!--   <div class="col-4">
-              <img
-                class="w-100"
-                src="../assiment-week-12-(js3)/images/thumbnail.jpg"
-                alt=""
-              />
-            </div> -->
-            <div class="col-8 bg-success ">
-              <h3>Title: Tarisland</h3>
-              <h4>Category: <span class="rounded-end-1 rounded-start-1 bg-info pe-1 ps-1">MMORPG</span></h4>
-              <h4>Platform: <span class="rounded-end-1 rounded-start-1 bg-info pe-1 ps-1"> Windows</span></h4>
-              <h4>Status: : <span class="rounded-end-1 rounded-start-1 bg-info pe-1 ps-1">Live</span></h4>
-              <p class="lead">
-                Tarisland is a free-to-play cross-platform MMORPG developed by
-                Level Infinite and Published by Tencent. Available on PC and
-                mobile devices, the game allows players to easily move between
-                both, taking the game with them when they can’t be at their
-                desk. The game is designed to appeal to players of MMOs like
-                World of Warcraft, offering players nine playable classes and 18
-                specializations. Each class features an extensive talent tree
-                system and can be customized. Players of existing MMOs will be
-                familiar with the standard tank, DPS, and healer lineup,
-                necessary for the game’s classic raid and dungeon system.
-                Explore a vast game world and solve mysteries. Pick up various
-                trades such as gathering, mining, and crafting, and sell your
-                items on the auction house.
-              </p>
-              <br>
-             <a href="${dataReturn2.game_url}"> <button class="btn btn-outline-warning p-2">SHOW GAME </button></a>
-            </div> 
+          <div
+            id="detailsPartition"
+            class="partition d-flex justify-content-center align-items-start text-light gap-4"
+          >
+            <!-- Details will be injected here -->
           </div>
         </div>
       </div>
     </section>
 
-    <!-- /////////////////////// end details////////////////// -->
-
-    <script src="./j.s/index.js" ></script>
+    <!-- /////////////////////// Scripts //////////////////// -->
+   
+    <script src="./j.s/index.js"></script>
     <script src="./j.s/bootstrap.bundle.min.js"></script>
   </body>
 </html>
