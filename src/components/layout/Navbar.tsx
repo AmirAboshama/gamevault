@@ -10,7 +10,7 @@ export default function Navbar() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex h-16 items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2 shrink-0">
-            <Image src="/logo.png" alt="" width={28} height={28} className="rounded-sm" />
+            <Image src="/logo.png" alt="" width={28} height={28} className="h-7 w-7 rounded-sm" />
             <span className="text-lg font-semibold tracking-tight text-white">Ludex</span>
           </Link>
           <nav className="overflow-x-auto">
