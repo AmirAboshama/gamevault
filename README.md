@@ -11,8 +11,8 @@ reference.
 - ✅ **Phase 1 — Catalog**: Next.js 14 app scaffolded, games stored in our own
   MongoDB (no more third-party API dependency), category browsing and game
   detail pages.
-- ⏳ **Phase 2 — Auth**: JWT + httpOnly cookies, register/login, protected
-  routes (`models/User.ts` is scaffolded, routes not wired yet).
+- ✅ **Phase 2 — Auth**: JWT + httpOnly cookies, register/login/logout,
+  `GET /api/auth/me`, `middleware.ts` protecting `/profile`.
 - ⏳ **Phase 3 — Reviews & ratings**: post/edit/delete your own review, 1–5
   star ratings (`models/Review.ts` is scaffolded, routes not wired yet).
 
@@ -32,32 +32,47 @@ Open [http://localhost:3000](http://localhost:3000).
 | Variable       | Required for       | Notes                                   |
 | -------------- | ------------------- | ---------------------------------------- |
 | `MONGODB_URI`  | catalog, auth, reviews | MongoDB Atlas connection string        |
-| `JWT_SECRET`   | auth (Phase 2)       | long random string, never commit this   |
+| `JWT_SECRET`   | auth                 | long random string, never commit this   |
 
 ## Project structure
 
 ```
 src/
 ├── app/
-│   ├── page.tsx                # browse games, ?category= filter
-│   ├── games/[slug]/page.tsx   # game detail
-│   └── api/games/              # GET /api/games, GET /api/games/[slug]
+│   ├── page.tsx                    # browse games, ?category= filter
+│   ├── games/[slug]/page.tsx       # game detail
+│   ├── login/page.tsx              # login form
+│   ├── register/page.tsx           # registration form
+│   ├── profile/page.tsx            # protected example page
+│   └── api/
+│       ├── games/                  # GET /api/games, GET /api/games/[slug]
+│       └── auth/                   # register, login, logout, me
 ├── components/
-│   ├── games/                  # GameCard, GameGrid, CategoryTabs, CoverArt
-│   ├── layout/                 # Navbar
-│   └── ui/                     # StarRating and other shared UI
+│   ├── games/                      # GameCard, GameGrid, CategoryTabs, CoverArt
+│   ├── auth/                       # LoginForm, RegisterForm, LogoutButton
+│   ├── layout/                     # Navbar, NavAuthLinks
+│   └── ui/                         # StarRating and other shared UI
 ├── lib/
-│   ├── db.ts                   # cached Mongoose connection
-│   └── data/games.ts           # data-access layer used by pages + API routes
-├── models/                     # Game, User, Review (Mongoose schemas)
-└── types/game.ts                # shared Category/GameSummary/GameDetail types
-scripts/seed.ts                  # seeds MongoDB with sample games
+│   ├── db.ts                       # cached Mongoose connection
+│   ├── data/games.ts               # data-access layer used by pages + API routes
+│   ├── session.ts                  # getCurrentUser/requireUser (DB-backed),
+│   │                                 getSessionPayload (JWT-only, for the navbar)
+│   ├── auth/
+│   │   ├── jwt.ts                  # sign/verify session JWT — Edge-safe (jose only)
+│   │   ├── password.ts             # bcrypt hash/compare — Node-only
+│   │   └── safe-user.ts            # maps a User doc to the public-safe shape
+│   └── validation/auth.ts          # Zod schemas shared by forms + API routes
+├── models/                         # Game, User, Review (Mongoose schemas)
+├── middleware.ts                   # protects /profile/:path*
+└── types/                          # game.ts, auth.ts
+scripts/seed.ts                     # seeds MongoDB with sample games
 ```
 
 ## Tech stack
 
 Next.js 14 (App Router, TypeScript) · MongoDB + Mongoose · Tailwind CSS ·
-Zod · React Hook Form · JWT via `jose` (Phase 2) · deployed on Vercel.
+Zod · React Hook Form · JWT via `jose` + bcrypt via `bcryptjs` · deployed on
+Vercel.
 
 ## Deploying
 
