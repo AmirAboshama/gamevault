@@ -1,13 +1,11 @@
 import { Schema, model, models, type Model, type InferSchemaType } from "mongoose";
 
-// Scaffolded ahead of the auth phase (see project plan). Not wired to any
-// route yet — register/login land in Phase 4.
 const userSchema = new Schema(
   {
-    username: { type: String, required: true, unique: true, trim: true, minlength: 3, maxlength: 20 },
+    name: { type: String, required: true, trim: true, minlength: 2, maxlength: 40 },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     passwordHash: { type: String, required: true, select: false },
-    avatarUrl: { type: String },
+    role: { type: String, required: true, enum: ["user", "admin"], default: "user" },
   },
   { timestamps: true }
 );

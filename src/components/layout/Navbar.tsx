@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import CategoryTabs from "@/components/games/CategoryTabs";
+import NavAuthLinks from "@/components/layout/NavAuthLinks";
 
 export default function Navbar() {
   return (
@@ -17,6 +18,11 @@ export default function Navbar() {
               <CategoryTabs />
             </Suspense>
           </nav>
+          <div className="shrink-0">
+            <Suspense fallback={null}>
+              <NavAuthLinks />
+            </Suspense>
+          </div>
         </div>
       </div>
     </header>
