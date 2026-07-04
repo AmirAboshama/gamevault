@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import CoverArt from "@/components/games/CoverArt";
 import ReviewsSection from "@/components/reviews/ReviewsSection";
+import ReviewsSectionSkeleton from "@/components/reviews/ReviewsSectionSkeleton";
 import StarRating from "@/components/ui/StarRating";
 import { getGameBySlug } from "@/lib/data/games";
 import { CATEGORY_LABELS } from "@/types/game";
@@ -74,7 +76,9 @@ export default async function GameDetailPage({ params }: { params: { slug: strin
       <div className="mt-10 border-t border-ludex-border pt-6">
         <h2 className="text-lg font-semibold text-white">Reviews</h2>
         <div className="mt-4">
-          <ReviewsSection gameId={game.id} slug={game.slug} />
+          <Suspense fallback={<ReviewsSectionSkeleton />}>
+            <ReviewsSection gameId={game.id} slug={game.slug} />
+          </Suspense>
         </div>
       </div>
     </div>

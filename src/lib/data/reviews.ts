@@ -52,13 +52,42 @@ async function recomputeGameStats(gameId: string): Promise<void> {
   });
 }
 
-export async function getReviewsByGame(gameId: string): Promise<ReviewItem[]> {
+export interface PaginatedReviews {
+  reviews: ReviewItem[];
+  total: number;
+  page: number;
+  limit: number;
+}
+
+const DEFAULT_PAGE_SIZE = 10;
+const MAX_PAGE_SIZE = 50;
+
+export async function getReviewsByGame(
+  gameId: string,
+  { page = 1, limit = DEFAULT_PAGE_SIZE }: { page?: number; limit?: number } = {}
+): Promise<PaginatedReviews> {
   await connectToDatabase();
-  const docs = await Review.find({ gameId })
-    .sort({ createdAt: -1 })
-    .populate<{ userId: { _id: unknown; name: string } }>("userId", "name")
-    .lean();
-  return docs.map((doc) => toReviewItem(doc as unknown as PopulatedReviewDoc));
+
+  const safePage = Math.max(1, Math.floor(page));
+  const safeLimit = Math.min(MAX_PAGE_SIZE, Math.max(1, Math.floor(limit)));
+  const skip = (safePage - 1) * safeLimit;
+
+  const [docs, total] = await Promise.all([
+    Review.find({ gameId })
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(safeLimit)
+      .populate<{ userId: { _id: unknown; name: string } }>("userId", "name")
+      .lean(),
+    Review.countDocuments({ gameId }),
+  ]);
+
+  return {
+    reviews: docs.map((doc) => toReviewItem(doc as unknown as PopulatedReviewDoc)),
+    total,
+    page: safePage,
+    limit: safeLimit,
+  };
 }
 
 export async function getOwnReviewForGame(gameId: string, userId: string): Promise<ReviewItem | null> {

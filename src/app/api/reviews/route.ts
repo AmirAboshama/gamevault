@@ -1,8 +1,9 @@
 import mongoose from "mongoose";
 import { NextRequest, NextResponse } from "next/server";
-import { errorResponse } from "@/lib/api-response";
+import { errorResponse, rateLimitedResponse } from "@/lib/api-response";
 import { connectToDatabase } from "@/lib/db";
 import { createReview, getOwnReviewForGame, getReviewsByGame } from "@/lib/data/reviews";
+import { rateLimit } from "@/lib/rate-limit";
 import { getSessionFromRequest } from "@/lib/session";
 import { createReviewSchema } from "@/lib/validation/review";
 import { Game } from "@/models/Game";
@@ -19,9 +20,14 @@ export async function GET(request: NextRequest) {
     return errorResponse(400, "invalid_game_id", "gameId is not a valid id.");
   }
 
+  const pageParam = Number(request.nextUrl.searchParams.get("page") ?? "1");
+  const limitParam = Number(request.nextUrl.searchParams.get("limit") ?? "10");
+  const page = Number.isFinite(pageParam) ? pageParam : 1;
+  const limit = Number.isFinite(limitParam) ? limitParam : 10;
+
   try {
-    const reviews = await getReviewsByGame(gameId);
-    return NextResponse.json({ reviews });
+    const result = await getReviewsByGame(gameId, { page, limit });
+    return NextResponse.json(result);
   } catch (err) {
     console.error("GET /api/reviews failed:", err);
     return errorResponse(500, "internal_error", "Could not load reviews right now.");
@@ -33,6 +39,9 @@ export async function POST(request: NextRequest) {
   if (!session) {
     return errorResponse(401, "unauthenticated", "Log in to write a review.");
   }
+
+  const { allowed, retryAfterSeconds } = rateLimit(`review:${session.sub}`, 10, 60 * 60 * 1000);
+  if (!allowed) return rateLimitedResponse(retryAfterSeconds);
 
   let body: unknown;
   try {

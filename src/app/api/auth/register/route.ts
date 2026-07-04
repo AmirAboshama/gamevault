@@ -1,11 +1,15 @@
 import { NextResponse } from "next/server";
-import { errorResponse } from "@/lib/api-response";
+import { errorResponse, rateLimitedResponse } from "@/lib/api-response";
 import { authCookieOptions, hashPassword, signAuthToken, toSafeUser, AUTH_COOKIE_NAME } from "@/lib/auth";
 import { connectToDatabase } from "@/lib/db";
+import { getClientIp, rateLimit } from "@/lib/rate-limit";
 import { registerSchema } from "@/lib/validation/auth";
 import { User } from "@/models/User";
 
 export async function POST(request: Request) {
+  const { allowed, retryAfterSeconds } = rateLimit(`register:${getClientIp(request)}`, 5, 15 * 60 * 1000);
+  if (!allowed) return rateLimitedResponse(retryAfterSeconds);
+
   let body: unknown;
   try {
     body = await request.json();

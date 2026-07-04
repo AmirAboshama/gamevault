@@ -1,13 +1,17 @@
 import { NextResponse } from "next/server";
-import { errorResponse } from "@/lib/api-response";
+import { errorResponse, rateLimitedResponse } from "@/lib/api-response";
 import { authCookieOptions, signAuthToken, toSafeUser, verifyPassword, AUTH_COOKIE_NAME } from "@/lib/auth";
 import { connectToDatabase } from "@/lib/db";
+import { getClientIp, rateLimit } from "@/lib/rate-limit";
 import { loginSchema } from "@/lib/validation/auth";
 import { User } from "@/models/User";
 
 const INVALID_CREDENTIALS_MESSAGE = "Invalid email or password.";
 
 export async function POST(request: Request) {
+  const { allowed, retryAfterSeconds } = rateLimit(`login:${getClientIp(request)}`, 10, 15 * 60 * 1000);
+  if (!allowed) return rateLimitedResponse(retryAfterSeconds);
+
   let body: unknown;
   try {
     body = await request.json();

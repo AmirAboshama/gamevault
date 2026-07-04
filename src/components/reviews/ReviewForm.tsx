@@ -2,9 +2,10 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { Controller, useForm } from "react-hook-form";
 import StarRating from "@/components/ui/StarRating";
+import { useToast } from "@/components/ui/Toast";
 import { updateReviewSchema, type UpdateReviewInput } from "@/lib/validation/review";
 
 interface ReviewFormProps {
@@ -16,7 +17,9 @@ interface ReviewFormProps {
 
 export default function ReviewForm({ gameId, existingReview, onSuccess, onCancel }: ReviewFormProps) {
   const router = useRouter();
+  const { showToast } = useToast();
   const [serverError, setServerError] = useState<string | null>(null);
+  const [isRefreshing, startRefresh] = useTransition();
   const {
     control,
     register,
@@ -50,9 +53,12 @@ export default function ReviewForm({ gameId, existingReview, onSuccess, onCancel
       return;
     }
 
-    router.refresh();
+    showToast(existingReview ? "Review updated." : "Review posted!");
+    startRefresh(() => router.refresh());
     onSuccess?.();
   }
+
+  const busy = isSubmitting || isRefreshing;
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-3" noValidate>
@@ -97,10 +103,10 @@ export default function ReviewForm({ gameId, existingReview, onSuccess, onCancel
       <div className="flex items-center gap-3">
         <button
           type="submit"
-          disabled={isSubmitting}
+          disabled={busy}
           className="rounded-full bg-ludex-accent px-4 py-2 text-sm font-medium text-ludex-accent-ink hover:opacity-90 disabled:opacity-50"
         >
-          {isSubmitting ? "Saving…" : existingReview ? "Save changes" : "Post review"}
+          {busy ? "Saving…" : existingReview ? "Save changes" : "Post review"}
         </button>
         {onCancel && (
           <button type="button" onClick={onCancel} className="text-sm text-ludex-muted hover:text-white">

@@ -1,9 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import ReviewForm from "@/components/reviews/ReviewForm";
 import StarRating from "@/components/ui/StarRating";
+import { useToast } from "@/components/ui/Toast";
 import type { ReviewItem } from "@/types/review";
 
 interface ReviewCardProps {
@@ -14,17 +15,25 @@ interface ReviewCardProps {
 
 export default function ReviewCard({ review, gameId, canManage }: ReviewCardProps) {
   const router = useRouter();
+  const { showToast } = useToast();
   const [isEditing, setIsEditing] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [isRefreshing, startRefresh] = useTransition();
 
   async function handleDelete() {
     if (!confirm("Delete this review? This can't be undone.")) return;
 
+    setDeleteError(null);
     setIsDeleting(true);
     const res = await fetch(`/api/reviews/${review.id}`, { method: "DELETE" });
+
     if (res.ok) {
-      router.refresh();
+      showToast("Review deleted.");
+      startRefresh(() => router.refresh());
     } else {
+      const body = await res.json().catch(() => null);
+      setDeleteError(body?.error?.message ?? "Could not delete this review right now.");
       setIsDeleting(false);
     }
   }
@@ -41,6 +50,8 @@ export default function ReviewCard({ review, gameId, canManage }: ReviewCardProp
       </div>
     );
   }
+
+  const busy = isDeleting || isRefreshing;
 
   return (
     <div className="rounded-xl border border-ludex-border bg-ludex-surface p-4">
@@ -64,15 +75,16 @@ export default function ReviewCard({ review, gameId, canManage }: ReviewCardProp
             </button>
             <button
               onClick={handleDelete}
-              disabled={isDeleting}
+              disabled={busy}
               className="text-red-400 hover:text-red-300 disabled:opacity-50"
             >
-              {isDeleting ? "Deleting…" : "Delete"}
+              {busy ? "Deleting…" : "Delete"}
             </button>
           </div>
         )}
       </div>
       <p className="mt-3 text-sm leading-relaxed text-ludex-muted">{review.body}</p>
+      {deleteError && <p className="mt-2 text-sm text-red-400">{deleteError}</p>}
     </div>
   );
 }
