@@ -1,7 +1,5 @@
 import { Schema, model, models, type Model, type InferSchemaType } from "mongoose";
 
-// Scaffolded ahead of the reviews phase (see project plan). Not wired to any
-// route yet — review CRUD lands in Phase 5.
 const reviewSchema = new Schema(
   {
     gameId: { type: Schema.Types.ObjectId, ref: "Game", required: true },

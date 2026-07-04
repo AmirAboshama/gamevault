@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CoverArt from "@/components/games/CoverArt";
+import ReviewsSection from "@/components/reviews/ReviewsSection";
 import StarRating from "@/components/ui/StarRating";
 import { getGameBySlug } from "@/lib/data/games";
 import { CATEGORY_LABELS } from "@/types/game";
@@ -72,10 +73,9 @@ export default async function GameDetailPage({ params }: { params: { slug: strin
 
       <div className="mt-10 border-t border-ludex-border pt-6">
         <h2 className="text-lg font-semibold text-white">Reviews</h2>
-        <p className="mt-2 text-sm text-ludex-muted">
-          Ratings and written reviews are launching in the next phase — this page is already wired
-          up to show them the moment that feature ships.
-        </p>
+        <div className="mt-4">
+          <ReviewsSection gameId={game.id} slug={game.slug} />
+        </div>
       </div>
     </div>
   );

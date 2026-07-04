@@ -1,11 +1,44 @@
+"use client";
+
 interface StarRatingProps {
   value: number;
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg";
+  onChange?: (value: number) => void;
 }
 
-export default function StarRating({ value, size = "sm" }: StarRatingProps) {
+// Dual-mode: read-only display (used on cards/detail, supports half-star
+// rendering of an average) when no onChange is given, or a clickable 1-5
+// input (whole stars only) when one is.
+export default function StarRating({ value, size = "sm", onChange }: StarRatingProps) {
+  const dimension = size === "sm" ? "text-sm" : size === "md" ? "text-lg" : "text-2xl";
+
+  if (onChange) {
+    return (
+      <div role="radiogroup" aria-label="Rating" className={`inline-flex items-center gap-1 ${dimension}`}>
+        {Array.from({ length: 5 }, (_, i) => {
+          const starValue = i + 1;
+          const filled = starValue <= value;
+          return (
+            <button
+              key={starValue}
+              type="button"
+              role="radio"
+              aria-checked={value === starValue}
+              aria-label={`${starValue} star${starValue > 1 ? "s" : ""}`}
+              onClick={() => onChange(starValue)}
+              className={`leading-none transition-colors ${
+                filled ? "text-ludex-gold" : "text-ludex-border"
+              } hover:text-ludex-gold`}
+            >
+              ★
+            </button>
+          );
+        })}
+      </div>
+    );
+  }
+
   const rounded = Math.round(value * 2) / 2;
-  const dimension = size === "sm" ? "text-sm" : "text-lg";
 
   return (
     <span className={`inline-flex items-center gap-0.5 ${dimension}`} aria-label={`${value.toFixed(1)} out of 5 stars`}>
