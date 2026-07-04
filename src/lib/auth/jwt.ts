@@ -4,7 +4,7 @@ import type { SessionPayload } from "@/types/auth";
 // Edge-safe (jose only, no Node built-ins) — middleware.ts imports directly
 // from this file rather than the lib/auth barrel to keep bcrypt out of the
 // Edge Runtime bundle.
-export const AUTH_COOKIE_NAME = "ludex_session";
+export const AUTH_COOKIE_NAME = "gamevault_session";
 const TOKEN_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
 function getJwtSecret(): Uint8Array {

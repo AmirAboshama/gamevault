@@ -17,8 +17,8 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "Ludex — Game Reviews & Ratings",
-    template: "%s · Ludex",
+    default: "GameVault — Game Reviews & Ratings",
+    template: "%s · GameVault",
   },
   description:
     "Discover free-to-play games and read honest, community-written reviews and star ratings across MMORPG, Shooter, Sailing, Permadeath, Superhero and Pixel titles.",

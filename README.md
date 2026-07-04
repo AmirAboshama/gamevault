@@ -1,4 +1,4 @@
-# Ludex
+# GameVault
 
 [![CI](https://github.com/AmirAboshama/Game-Reviews/actions/workflows/ci.yml/badge.svg)](https://github.com/AmirAboshama/Game-Reviews/actions/workflows/ci.yml)
 
