@@ -1,0 +1,66 @@
+# Ludex
+
+A game review and rating platform — Next.js 14 (App Router) + MongoDB.
+
+This repo is being rebuilt from a static HTML/Bootstrap page into a full-stack
+app. The original static site is preserved under [`legacy/`](./legacy) for
+reference.
+
+## Status
+
+- ✅ **Phase 1 — Catalog**: Next.js 14 app scaffolded, games stored in our own
+  MongoDB (no more third-party API dependency), category browsing and game
+  detail pages.
+- ⏳ **Phase 2 — Auth**: JWT + httpOnly cookies, register/login, protected
+  routes (`models/User.ts` is scaffolded, routes not wired yet).
+- ⏳ **Phase 3 — Reviews & ratings**: post/edit/delete your own review, 1–5
+  star ratings (`models/Review.ts` is scaffolded, routes not wired yet).
+
+## Getting started
+
+```bash
+npm install
+cp .env.local.example .env.local   # fill in MONGODB_URI
+npm run seed                       # populate MongoDB with sample games
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+### Environment variables
+
+| Variable       | Required for       | Notes                                   |
+| -------------- | ------------------- | ---------------------------------------- |
+| `MONGODB_URI`  | catalog, auth, reviews | MongoDB Atlas connection string        |
+| `JWT_SECRET`   | auth (Phase 2)       | long random string, never commit this   |
+
+## Project structure
+
+```
+src/
+├── app/
+│   ├── page.tsx                # browse games, ?category= filter
+│   ├── games/[slug]/page.tsx   # game detail
+│   └── api/games/              # GET /api/games, GET /api/games/[slug]
+├── components/
+│   ├── games/                  # GameCard, GameGrid, CategoryTabs, CoverArt
+│   ├── layout/                 # Navbar
+│   └── ui/                     # StarRating and other shared UI
+├── lib/
+│   ├── db.ts                   # cached Mongoose connection
+│   └── data/games.ts           # data-access layer used by pages + API routes
+├── models/                     # Game, User, Review (Mongoose schemas)
+└── types/game.ts                # shared Category/GameSummary/GameDetail types
+scripts/seed.ts                  # seeds MongoDB with sample games
+```
+
+## Tech stack
+
+Next.js 14 (App Router, TypeScript) · MongoDB + Mongoose · Tailwind CSS ·
+Zod · React Hook Form · JWT via `jose` (Phase 2) · deployed on Vercel.
+
+## Deploying
+
+This app needs a Node runtime for its API routes and can't be hosted on
+GitHub Pages (static-only). Deploy to [Vercel](https://vercel.com/new) and
+set `MONGODB_URI` (and later `JWT_SECRET`) as project environment variables.
