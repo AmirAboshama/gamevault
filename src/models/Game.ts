@@ -12,6 +12,8 @@ const gameSchema = new Schema(
     releaseYear: { type: Number, required: true },
     shortDescription: { type: String, required: true, maxlength: 200 },
     description: { type: String, required: true, maxlength: 2000 },
+    coverImage: { type: String },
+    gameUrl: { type: String },
     avgRating: { type: Number, default: 0, min: 0, max: 5 },
     reviewCount: { type: Number, default: 0, min: 0 },
   },

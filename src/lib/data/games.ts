@@ -3,7 +3,7 @@ import { Game } from "@/models/Game";
 import type { Category, GameDetail, GameSummary } from "@/types/game";
 
 const SUMMARY_PROJECTION =
-  "slug title category genre platform shortDescription avgRating reviewCount";
+  "slug title category genre platform shortDescription avgRating reviewCount coverImage";
 
 export async function getGames(category?: Category): Promise<GameSummary[]> {
   await connectToDatabase();
@@ -23,6 +23,7 @@ export async function getGames(category?: Category): Promise<GameSummary[]> {
     shortDescription: doc.shortDescription,
     avgRating: doc.avgRating,
     reviewCount: doc.reviewCount,
+    coverImage: doc.coverImage ?? undefined,
   }));
 }
 
@@ -42,8 +43,10 @@ export async function getGameBySlug(slug: string): Promise<GameDetail | null> {
     shortDescription: doc.shortDescription,
     avgRating: doc.avgRating,
     reviewCount: doc.reviewCount,
+    coverImage: doc.coverImage ?? undefined,
     publisher: doc.publisher,
     description: doc.description,
     releaseYear: doc.releaseYear,
+    gameUrl: doc.gameUrl ?? undefined,
   };
 }

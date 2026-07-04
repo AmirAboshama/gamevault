@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-// Assumes the DB has been seeded (`npm run seed`) so /games/emberreach-online
-// exists.
+// Assumes the DB has been seeded (`npm run seed`) so the mmorpg category has
+// at least one game. Navigates via the UI rather than a hardcoded slug since
+// the catalog is now sourced live from the Free-to-Play Games Database API.
 test("register, log in, post a review, edit it, then delete it", async ({ page }) => {
   const unique = Date.now();
   const email = `e2e-${unique}@example.com`;
@@ -25,8 +26,9 @@ test("register, log in, post a review, edit it, then delete it", async ({ page }
   await page.getByRole("button", { name: /log in/i }).click();
   await expect(page).toHaveURL("/profile");
 
-  await page.goto("/games/emberreach-online");
-  await expect(page.getByRole("heading", { name: "Emberreach Online" })).toBeVisible();
+  await page.goto("/");
+  await page.locator('a[href^="/games/"]').first().click();
+  await expect(page.locator("h1")).toBeVisible();
 
   await page.getByRole("radio", { name: "4 stars" }).click();
   await page.getByLabel("Title").fill("Great game");

@@ -9,7 +9,7 @@ export default function GameCard({ game }: { game: GameSummary }) {
       href={`/games/${game.slug}`}
       className="group rounded-xl border border-ludex-border bg-ludex-surface p-3 transition-transform hover:-translate-y-0.5 hover:border-ludex-accent/60"
     >
-      <CoverArt title={game.title} category={game.category} />
+      <CoverArt title={game.title} category={game.category} src={game.coverImage} />
 
       <div className="mt-3 flex items-start justify-between gap-2">
         <h3 className="font-semibold text-white leading-snug">{game.title}</h3>

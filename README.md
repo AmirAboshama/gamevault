@@ -10,8 +10,10 @@ reference.
 
 ## Status
 
-- ✅ **Catalog**: games stored in our own MongoDB (no third-party API
-  dependency), category browsing and game detail pages.
+- ✅ **Catalog**: games live in our own MongoDB — seeded from the same
+  Free-to-Play Games Database API the legacy site used (real titles, real
+  cover art), not called live from the browser — plus category browsing and
+  game detail pages.
 - ✅ **Auth**: JWT + httpOnly cookies, register/login/logout,
   `GET /api/auth/me`, `middleware.ts` protecting `/profile`.
 - ✅ **Reviews & ratings**: post/edit/delete your own review, 1–5 star
@@ -28,8 +30,8 @@ reference.
 
 ```bash
 npm install
-cp .env.local.example .env.local   # fill in MONGODB_URI and JWT_SECRET
-npm run seed                       # populate MongoDB with sample games
+cp .env.local.example .env.local   # fill in MONGODB_URI, JWT_SECRET, RAPIDAPI_KEY
+npm run seed                       # fetches real games from RapidAPI, stores them in MongoDB
 npm run dev
 ```
 
@@ -37,12 +39,15 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ### Environment variables
 
-| Variable      | Required for           | Notes                                                     |
-| ------------- | ----------------------- | ---------------------------------------------------------- |
-| `MONGODB_URI` | catalog, auth, reviews  | MongoDB Atlas connection string                            |
-| `JWT_SECRET`  | auth                    | long random string (e.g. `openssl rand -base64 32`) — never commit this |
+| Variable       | Required for           | Notes                                                                |
+| -------------- | ----------------------- | ----------------------------------------------------------------------- |
+| `MONGODB_URI`  | catalog, auth, reviews  | MongoDB Atlas connection string                                          |
+| `JWT_SECRET`   | auth                    | long random string (e.g. `openssl rand -base64 32`) — never commit this |
+| `RAPIDAPI_KEY` | `npm run seed` only     | free key for the Free-to-Play Games Database API on RapidAPI            |
 
-Both are documented in [`.env.local.example`](./.env.local.example).
+All three are documented in [`.env.local.example`](./.env.local.example).
+`RAPIDAPI_KEY` is only read by the seed script — the running app never calls
+RapidAPI directly, it only reads from MongoDB.
 
 ## Testing
 
@@ -53,9 +58,13 @@ npm run typecheck    # tsc --noEmit
 npm run lint         # ESLint
 ```
 
-The E2E test expects the seed data to exist (`npm run seed`) since it exercises
-a real seeded game (`/games/emberreach-online`). CI seeds a fresh MongoDB
-service container automatically — see [`.github/workflows/ci.yml`](./.github/workflows/ci.yml).
+The E2E test expects the seed data to exist (`npm run seed`) — it navigates
+via the UI to whatever the first game in the catalog happens to be, rather
+than a hardcoded slug, since the catalog is now sourced live from RapidAPI.
+CI seeds a fresh MongoDB service container automatically, but needs a
+`RAPIDAPI_KEY` repository secret configured (Settings → Secrets and
+variables → Actions) for the seed step to work — see
+[`.github/workflows/ci.yml`](./.github/workflows/ci.yml).
 
 ## Project structure
 
@@ -97,7 +106,7 @@ src/
 ├── models/                         # Game, User, Review (Mongoose schemas)
 ├── middleware.ts                   # protects /profile/:path*
 └── types/                          # game.ts, auth.ts, review.ts
-scripts/seed.ts                     # seeds MongoDB with sample games
+scripts/seed.ts                     # fetches real games from RapidAPI, seeds MongoDB
 e2e/review-flow.spec.ts             # Playwright: register → login → review CRUD
 .github/workflows/ci.yml            # lint, typecheck, unit + E2E tests, build
 ```
@@ -119,7 +128,11 @@ set `MONGODB_URI` and `JWT_SECRET` as project environment variables.
 - Rate limiting is in-memory and scoped to a single running instance — fine
   for one server, but a multi-instance serverless deployment would need a
   shared store (e.g. Upstash Redis) instead.
+- `npm run seed` calls a third-party API (RapidAPI) and needs outbound
+  network access plus a valid `RAPIDAPI_KEY`; it clears the `Game` and
+  `Review` collections before reseeding, so don't run it against data you
+  want to keep.
 - This was built and verified in a sandbox with no reachable MongoDB
-  instance, so live database behavior (register/login/reviews against a
-  real Atlas cluster) hasn't been exercised end-to-end by the author —
-  verify that flow yourself after setting `MONGODB_URI`.
+  instance and no outbound access to RapidAPI, so neither the live database
+  flow nor a real seed run has been exercised end-to-end by the author —
+  verify both yourself after setting `MONGODB_URI` and `RAPIDAPI_KEY`.

@@ -31,7 +31,7 @@ export default async function GameDetailPage({ params }: { params: { slug: strin
       </Link>
 
       <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-[280px_1fr]">
-        <CoverArt title={game.title} category={game.category} size="hero" />
+        <CoverArt title={game.title} category={game.category} size="hero" src={game.coverImage} />
 
         <div>
           <h1 className="text-2xl font-semibold text-white">{game.title}</h1>
@@ -70,6 +70,17 @@ export default async function GameDetailPage({ params }: { params: { slug: strin
           </dl>
 
           <p className="mt-4 text-sm leading-relaxed text-ludex-muted">{game.description}</p>
+
+          {game.gameUrl && (
+            <a
+              href={game.gameUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-block rounded-full bg-ludex-accent px-4 py-2 text-sm font-medium text-ludex-accent-ink hover:opacity-90"
+            >
+              Play now ↗
+            </a>
+          )}
         </div>
       </div>
 

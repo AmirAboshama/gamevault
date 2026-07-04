@@ -28,10 +28,12 @@ export interface GameSummary {
   shortDescription: string;
   avgRating: number;
   reviewCount: number;
+  coverImage?: string;
 }
 
 export interface GameDetail extends GameSummary {
   publisher: string;
   description: string;
   releaseYear: number;
+  gameUrl?: string;
 }
